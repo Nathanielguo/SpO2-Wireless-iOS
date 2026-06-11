@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>SpO2-Wireless-iOS · 界面预览</title>
+<style>
+  :root {
+    --primary: #0F6F58;
+    --bg: #F2F2F7;
+    --grouped: #FFFFFF;
+    --label: #1C1C1E;
+    --secondary-label: #8E8E93;
+    --separator: rgba(60,60,67,0.18);
+    --connected: #34C759;
+    --connecting: #FF9F0A;
+    --disconnected: #FF3B30;
+    --wave660: #E2433C;
+    --wave940: #1D6FB8;
+    --grid: #E5E5EA;
+  }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "SF Pro Text", "PingFang SC", sans-serif;
+    background: #E5E5EA;
+    padding: 40px 20px;
+    color: var(--label);
+  }
+  h1 { text-align:center; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  p.sub { text-align:center; color:#8E8E93; font-size:13px; margin-top:0; margin-bottom:36px; }
+
+  .row { display:flex; flex-wrap:wrap; gap:32px; justify-content:center; align-items:flex-start; }
+  .label { text-align:center; font-size:13px; font-weight:600; color:var(--secondary-label); margin-top:10px; }
+
+  /* iPhone frame */
+  .iphone {
+    width: 280px; height: 580px; background:#000; border-radius:40px; padding:10px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+  }
+  .iphone .screen { width:100%; height:100%; background:var(--bg); border-radius:30px; overflow:hidden; display:flex; flex-direction:column; }
+
+  /* iPad frame */
+  .ipad {
+    width: 620px; height: 460px; background:#000; border-radius:24px; padding:14px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+  }
+  .ipad .screen { width:100%; height:100%; background:var(--bg); border-radius:14px; overflow:hidden; display:flex; }
+
+  /* Nav bar */
+  .navbar {
+    height: 44px; display:flex; align-items:center; justify-content:center;
+    font-size:15px; font-weight:600; border-bottom: 0.5px solid var(--separator);
+    background: rgba(255,255,255,0.85); flex-shrink:0;
+  }
+
+  /* Sidebar (iPad split view) */
+  .sidebar {
+    width: 220px; background: #F2F2F7; border-right: 0.5px solid var(--separator);
+    padding-top: 16px; flex-shrink:0;
+  }
+  .sidebar .sb-title { font-size:22px; font-weight:700; padding: 4px 16px 16px; }
+  .sb-item {
+    display:flex; align-items:center; gap:10px; padding: 10px 16px; font-size:15px;
+  }
+  .sb-item.active { background: var(--primary); color:#fff; border-radius:8px; margin:0 8px; padding:10px 8px; }
+  .sb-icon { width:20px; text-align:center; }
+
+  .detail { flex:1; display:flex; flex-direction:column; min-width:0; }
+
+  /* Home / list */
+  .home-list { padding: 8px 16px; }
+  .home-item {
+    display:flex; align-items:center; gap:12px; padding:14px 12px; background:var(--grouped);
+    border-bottom: 0.5px solid var(--separator); font-size:16px;
+  }
+  .home-item:first-child { border-radius: 10px 10px 0 0; }
+  .home-item:last-child { border-radius: 0 0 10px 10px; border-bottom:none; }
+  .home-item .chev { margin-left:auto; color:#C7C7CC; }
+  .home-icon {
+    width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:14px;
+  }
+
+  /* Form (connection page) */
+  .form { padding: 16px; }
+  .form-section { background:var(--grouped); border-radius:10px; overflow:hidden; margin-bottom: 20px; }
+  .form-row { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:0.5px solid var(--separator); font-size:15px; }
+  .form-row:last-child { border-bottom:none; }
+  .form-row input { border:none; background:transparent; text-align:right; font-size:15px; color:var(--secondary-label); width:140px; outline:none; font-family: inherit; }
+  .form-footer { font-size:12px; color:var(--secondary-label); padding: 6px 16px 0; }
+  .form-button { background:var(--grouped); border-radius:10px; padding:12px; text-align:center; font-size:16px; color:var(--primary); font-weight:600; }
+
+  /* Monitor page */
+  .monitor-body { padding: 12px 16px; flex:1; overflow:auto; }
+  .status-banner {
+    display:flex; align-items:center; gap:8px; background:var(--grouped); border-radius:14px;
+    padding:12px 14px; margin-bottom:12px; font-size:13px;
+  }
+  .status-dot { width:10px; height:10px; border-radius:50%; }
+  .status-text { color: var(--secondary-label); }
+  .status-addr { margin-left:auto; color:#C7C7CC; font-family: ui-monospace, monospace; font-size:12px; }
+
+  .wave-grid { display:grid; gap:12px; }
+  .wave-grid.cols-1 { grid-template-columns: 1fr; }
+  .wave-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+
+  .wave-card { background:var(--grouped); border-radius:14px; padding:12px; }
+  .wave-card .wlabel { font-size:13px; font-weight:600; }
+  .wave-card .wsub { font-size:11px; margin-bottom:6px; }
+  .wave-card svg { display:block; width:100%; height:60px; background:#F8F8F8; border-radius:8px; }
+
+  .start-btn {
+    margin-top:14px; background:var(--primary); color:#fff; border-radius:12px; text-align:center;
+    padding:13px; font-size:16px; font-weight:600;
+  }
+
+  /* About */
+  .about-row { background:var(--grouped); padding:12px 14px; font-size:14px; border-bottom:0.5px solid var(--separator); display:flex; gap:10px; align-items:flex-start; }
+  .about-row:last-child { border-bottom:none; }
+  .about-num { width:18px; height:18px; border-radius:50%; background:var(--primary); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+
+  .legend { display:flex; gap:14px; justify-content:center; margin-top: 36px; font-size:12px; color:#666; flex-wrap:wrap;}
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .swatch { width:12px; height:12px; border-radius:3px; display:inline-block; }
+</style>
+</head>
+<body>
+
+<h1>SpO2-Wireless-iOS · 界面预览（Apple HIG 风格）</h1>
+<p class="sub">基于 SwiftUI 实际视图结构还原：iPhone 为单栏导航栈，iPad 为 NavigationSplitView 双栏布局</p>
+
+<div class="row">
+
+  <!-- iPhone: 实时监测 -->
+  <div>
+    <div class="iphone">
+      <div class="screen">
+        <div class="navbar">实时监测</div>
+        <div class="monitor-body">
+          <div class="status-banner">
+            <div class="status-dot" style="background:var(--connected)"></div>
+            <div class="status-text">已连接</div>
+            <div class="status-addr">192.168.4.1:8080</div>
+          </div>
+          <div class="wave-grid cols-1">
+
+            <div class="wave-card">
+              <div class="wlabel">直流分量 (DC)</div>
+              <div class="wsub" style="color:var(--wave660)">660nm</div>
+              <svg viewBox="0 0 280 60" preserveAspectRatio="none">
+                <g stroke="var(--grid)" stroke-width="1">
+                  <line x1="0" y1="0" x2="280" y2="0"/><line x1="0" y1="20" x2="280" y2="20"/>
+                  <line x1="0" y1="40" x2="280" y2="40"/><line x1="0" y1="59" x2="280" y2="59"/>
+                  <line x1="35" y1="0" x2="35" y2="60"/><line x1="70" y1="0" x2="70" y2="60"/>
+                  <line x1="105" y1="0" x2="105" y2="60"/><line x1="140" y1="0" x2="140" y2="60"/>
+                  <line x1="175" y1="0" x2="175" y2="60"/><line x1="210" y1="0" x2="210" y2="60"/>
+                  <line x1="245" y1="0" x2="245" y2="60"/>
+                </g>
+                <path d="M0,38 C10,36 20,28 30,26 C40,24 50,38 60,40 C70,42 80,28 90,26 C100,24 110,38 120,40 C130,42 140,28 150,26 C160,24 170,38 180,40 C190,42 200,28 210,26 C220,24 230,38 240,40 C250,42 260,28 270,26 L280,26"
+                  fill="none" stroke="var(--wave660)" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="wave-card">
+              <div class="wlabel">直流分量 (DC)</div>
+              <div class="wsub" style="color:var(--wave940)">940nm</div>
+              <svg viewBox="0 0 280 60" preserveAspectRatio="none">
+                <g stroke="var(--grid)" stroke-width="1">
+                  <line x1="0" y1="0" x2="280" y2="0"/><line x1="0" y1="20" x2="280" y2="20"/>
+                  <line x1="0" y1="40" x2="280" y2="40"/><line x1="0" y1="59" x2="280" y2="59"/>
+                  <line x1="35" y1="0" x2="35" y2="60"/><line x1="70" y1="0" x2="70" y2="60"/>
+                  <line x1="105" y1="0" x2="105" y2="60"/><line x1="140" y1="0" x2="140" y2="60"/>
+                  <line x1="175" y1="0" x2="175" y2="60"/><line x1="210" y1="0" x2="210" y2="60"/>
+                  <line x1="245" y1="0" x2="245" y2="60"/>
+                </g>
+                <path d="M0,32 C10,30 20,22 30,22 C40,22 50,36 60,38 C70,40 80,24 90,22 C100,20 110,36 120,38 C130,40 140,24 150,22 C160,20 170,36 180,38 C190,40 200,24 210,22 C220,20 230,36 240,38 C250,40 260,24 270,22 L280,22"
+                  fill="none" stroke="var(--wave940)" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="wave-card">
+              <div class="wlabel">交流分量 (AC)</div>
+              <div class="wsub" style="color:var(--wave660)">660nm</div>
+              <svg viewBox="0 0 280 60" preserveAspectRatio="none">
+                <g stroke="var(--grid)" stroke-width="1">
+                  <line x1="0" y1="0" x2="280" y2="0"/><line x1="0" y1="20" x2="280" y2="20"/>
+                  <line x1="0" y1="40" x2="280" y2="40"/><line x1="0" y1="59" x2="280" y2="59"/>
+                  <line x1="35" y1="0" x2="35" y2="60"/><line x1="70" y1="0" x2="70" y2="60"/>
+                  <line x1="105" y1="0" x2="105" y2="60"/><line x1="140" y1="0" x2="140" y2="60"/>
+                  <line x1="175" y1="0" x2="175" y2="60"/><line x1="210" y1="0" x2="210" y2="60"/>
+                  <line x1="245" y1="0" x2="245" y2="60"/>
+                </g>
+                <path d="M0,30 C4,12 8,48 12,30 C16,12 20,48 24,30 C28,12 32,48 36,30 C40,12 44,48 48,30 C52,12 56,48 60,30 C64,12 68,48 72,30 C76,12 80,48 84,30 C88,12 92,48 96,30 C100,12 104,48 108,30 C112,12 116,48 120,30 C124,12 128,48 132,30 C136,12 140,48 144,30 C148,12 152,48 156,30 C160,12 164,48 168,30 C172,12 176,48 180,30 C184,12 188,48 192,30 C196,12 200,48 204,30 C208,12 212,48 216,30 C220,12 224,48 228,30 C232,12 236,48 240,30 C244,12 248,48 252,30 C256,12 260,48 264,30 C268,12 272,48 276,30 L280,30"
+                  fill="none" stroke="var(--wave660)" stroke-width="1.5"/>
+              </svg>
+            </div>
+
+          </div>
+          <div class="start-btn">停止</div>
+        </div>
+      </div>
+    </div>
+    <div class="label">iPhone · 实时监测（单栏导航栈，波形单列堆叠）</div>
+  </div>
+
+  <!-- iPhone: 无线连接 -->
+  <div>
+    <div class="iphone">
+      <div class="screen">
+        <div class="navbar">无线连接</div>
+        <div class="form">
+          <div class="form-section">
+            <div class="form-row"><span>设备 IP 地址</span><input value="192.168.4.1" readonly></div>
+            <div class="form-row"><span>端口号</span><input value="8080" readonly></div>
+          </div>
+          <div class="form-footer">ESP8266 SoftAP 默认网关地址为 192.168.4.1，端口为 8080。</div>
+          <div style="height:20px"></div>
+          <div class="form-button">确认</div>
+        </div>
+      </div>
+    </div>
+    <div class="label">iPhone · 无线连接（原生 Form / Grouped 列表）</div>
+  </div>
+
+  <!-- iPad: split view -->
+  <div>
+    <div class="ipad">
+      <div class="screen">
+        <div class="sidebar">
+          <div class="sb-title">无线血氧双波监测</div>
+          <div class="sb-item"><span class="sb-icon">📶</span>无线连接</div>
+          <div class="sb-item active"><span class="sb-icon">📈</span>实时监测</div>
+          <div class="sb-item"><span class="sb-icon">ℹ️</span>关于</div>
+        </div>
+        <div class="detail">
+          <div class="navbar">实时监测</div>
+          <div class="monitor-body">
+            <div class="status-banner">
+              <div class="status-dot" style="background:var(--connected)"></div>
+              <div class="status-text">已连接</div>
+              <div class="status-addr">192.168.4.1:8080</div>
+            </div>
+            <div class="wave-grid cols-2">
+              <div class="wave-card">
+                <div class="wlabel">直流分量 (DC)</div>
+                <div class="wsub" style="color:var(--wave660)">660nm</div>
+                <svg viewBox="0 0 280 60" preserveAspectRatio="none">
+                  <g stroke="var(--grid)" stroke-width="1">
+                    <line x1="0" y1="0" x2="280" y2="0"/><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="59" x2="280" y2="59"/>
+                  </g>
+                  <path d="M0,38 C10,36 20,28 30,26 C40,24 50,38 60,40 C70,42 80,28 90,26 C100,24 110,38 120,40 C130,42 140,28 150,26 C160,24 170,38 180,40 C190,42 200,28 210,26 C220,24 230,38 240,40 C250,42 260,28 270,26 L280,26"
+                    fill="none" stroke="var(--wave660)" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="wave-card">
+                <div class="wlabel">直流分量 (DC)</div>
+                <div class="wsub" style="color:var(--wave940)">940nm</div>
+                <svg viewBox="0 0 280 60" preserveAspectRatio="none">
+                  <g stroke="var(--grid)" stroke-width="1">
+                    <line x1="0" y1="0" x2="280" y2="0"/><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="59" x2="280" y2="59"/>
+                  </g>
+                  <path d="M0,32 C10,30 20,22 30,22 C40,22 50,36 60,38 C70,40 80,24 90,22 C100,20 110,36 120,38 C130,40 140,24 150,22 C160,20 170,36 180,38 C190,40 200,24 210,22 C220,20 230,36 240,38 C250,40 260,24 270,22 L280,22"
+                    fill="none" stroke="var(--wave940)" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="wave-card">
+                <div class="wlabel">交流分量 (AC)</div>
+                <div class="wsub" style="color:var(--wave660)">660nm</div>
+                <svg viewBox="0 0 280 60" preserveAspectRatio="none">
+                  <g stroke="var(--grid)" stroke-width="1">
+                    <line x1="0" y1="0" x2="280" y2="0"/><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="59" x2="280" y2="59"/>
+                  </g>
+                  <path d="M0,30 C8,12 16,48 24,30 C32,12 40,48 48,30 C56,12 64,48 72,30 C80,12 88,48 96,30 C104,12 112,48 120,30 C128,12 136,48 144,30 C152,12 160,48 168,30 C176,12 184,48 192,30 C200,12 208,48 216,30 C224,12 232,48 240,30 C248,12 256,48 264,30 L280,30"
+                    fill="none" stroke="var(--wave660)" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="wave-card">
+                <div class="wlabel">交流分量 (AC)</div>
+                <div class="wsub" style="color:var(--wave940)">940nm</div>
+                <svg viewBox="0 0 280 60" preserveAspectRatio="none">
+                  <g stroke="var(--grid)" stroke-width="1">
+                    <line x1="0" y1="0" x2="280" y2="0"/><line x1="0" y1="30" x2="280" y2="30"/><line x1="0" y1="59" x2="280" y2="59"/>
+                  </g>
+                  <path d="M0,30 C8,18 16,42 24,30 C32,18 40,42 48,30 C56,18 64,42 72,30 C80,18 88,42 96,30 C104,18 112,42 120,30 C128,18 136,42 144,30 C152,18 160,42 168,30 C176,18 184,42 192,30 C200,18 208,42 216,30 C224,18 232,42 240,30 C248,18 256,42 264,30 L280,30"
+                    fill="none" stroke="var(--wave940)" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+            <div class="start-btn" style="max-width:300px">停止</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="label">iPad · NavigationSplitView（侧边栏 + 双列波形网格）</div>
+  </div>
+
+  <!-- iPhone: 关于 -->
+  <div>
+    <div class="iphone">
+      <div class="screen">
+        <div class="navbar">关于</div>
+        <div class="form">
+          <div class="form-section">
+            <div class="about-row" style="border-radius:10px 10px 0 0">这是一款通过 WiFi 无线传输的血氧双波监测软件。</div>
+          </div>
+          <div style="font-size:13px;color:var(--secondary-label);font-weight:600;margin:14px 0 6px 4px">操作方法</div>
+          <div class="form-section">
+            <div class="about-row"><div class="about-num">1</div>首先开启硬件 SpO2 监测设备，手机打开 Wi-Fi 搜索 "WiFi_SpO2" 输入密码并连接；</div>
+            <div class="about-row"><div class="about-num">2</div>然后进入「无线连接」页输入正确的 IP 和端口号；</div>
+            <div class="about-row"><div class="about-num">3</div>返回首页，点击「实时监测」，即可查看实时血氧双波。</div>
+          </div>
+          <div style="font-size:13px;color:var(--secondary-label);font-weight:600;margin:14px 0 6px 4px">关于本应用</div>
+          <div class="form-section">
+            <div class="form-row"><span>版本</span><span style="color:var(--secondary-label)">1.0</span></div>
+            <div class="form-row"><span>平台</span><span style="color:var(--secondary-label)">iOS (SwiftUI)</span></div>
+          </div>
+          <div class="form-footer">本软件不是医疗器械，输出结果不得用于临床诊断或健康决策。</div>
+        </div>
+      </div>
+    </div>
+    <div class="label">iPhone · 关于</div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <span><span class="swatch" style="background:#0F6F58"></span>主色 BrandPrimary</span>
+  <span><span class="swatch" style="background:#E2433C"></span>660nm 波形</span>
+  <span><span class="swatch" style="background:#1D6FB8"></span>940nm 波形</span>
+  <span><span class="swatch" style="background:#34C759"></span>已连接（系统绿）</span>
+  <span><span class="swatch" style="background:#FF9F0A"></span>连接中（系统橙）</span>
+  <span><span class="swatch" style="background:#FF3B30"></span>未连接/失败（系统红）</span>
+</div>
+
+</body>
+</html>

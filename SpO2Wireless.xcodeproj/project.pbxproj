@@ -1,0 +1,417 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3D8827318A3846C3A10A2952 /* SpO2WirelessApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB61A896E98047F587748304 /* SpO2WirelessApp.swift */; };
+		4453C62AE1424A79973AFD5A /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBA7322FDEB45EB8F3C4A13 /* AppTheme.swift */; };
+		AEB88FFF7A8942B5AB6D8D61 /* ConnectionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C69AC9E7CC44CEA809F40E0 /* ConnectionSettings.swift */; };
+		D431DD1A80B441758F55C63A /* SensorFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D43B637FB74F21BE0770BD /* SensorFrame.swift */; };
+		D0B9E103087C428D99829A8C /* WaveformBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E865C15229F45E88AB78A19 /* WaveformBuffer.swift */; };
+		E93F0ADEF5F8435EA4E8EF1F /* SensorConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 990E9E8208054E0AA48A86ED /* SensorConnection.swift */; };
+		CCE863BB46984480B0C0EEE9 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C2DCCBED4C24D058C40564F /* RootView.swift */; };
+		5D5C0C03BA624D2D8AB67859 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36407AAB4F334046BD323229 /* SplashView.swift */; };
+		518AA755E0934DC9B44753B9 /* ConnectionSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508ADCD8450343D3AD16CCA8 /* ConnectionSettingsView.swift */; };
+		13E0A9CFC8734FE1BAD99844 /* MonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D818D5F702EB4C8B8759F8B7 /* MonitorView.swift */; };
+		1B2DD8CA112749FF8775528F /* WaveformCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C992679985B14F61AA2EA5E6 /* WaveformCardView.swift */; };
+		85EF9AB7C9304150B2F015EE /* WaveformCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257B3316700344A29736472B /* WaveformCanvasView.swift */; };
+		C3C39D0651B646C7BA16968B /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C23A182AD0CA4E1792DEB5B9 /* AboutView.swift */; };
+		F03AD8AEAA7C430C85C91D2C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F8743F4E95814B3CAB86CC0B /* Assets.xcassets */; };
+		B30772A70F2749DFAC05732B /* Preview Content in Resources */ = {isa = PBXBuildFile; fileRef = E48DF40D6B634A88A48B137D /* Preview Content */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		CB61A896E98047F587748304 /* SpO2WirelessApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpO2WirelessApp.swift"; sourceTree = "<group>"; };
+		8BBA7322FDEB45EB8F3C4A13 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppTheme.swift"; sourceTree = "<group>"; };
+		8C69AC9E7CC44CEA809F40E0 /* ConnectionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ConnectionSettings.swift"; sourceTree = "<group>"; };
+		F1D43B637FB74F21BE0770BD /* SensorFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SensorFrame.swift"; sourceTree = "<group>"; };
+		6E865C15229F45E88AB78A19 /* WaveformBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WaveformBuffer.swift"; sourceTree = "<group>"; };
+		990E9E8208054E0AA48A86ED /* SensorConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SensorConnection.swift"; sourceTree = "<group>"; };
+		5C2DCCBED4C24D058C40564F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RootView.swift"; sourceTree = "<group>"; };
+		36407AAB4F334046BD323229 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SplashView.swift"; sourceTree = "<group>"; };
+		508ADCD8450343D3AD16CCA8 /* ConnectionSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ConnectionSettingsView.swift"; sourceTree = "<group>"; };
+		D818D5F702EB4C8B8759F8B7 /* MonitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MonitorView.swift"; sourceTree = "<group>"; };
+		C992679985B14F61AA2EA5E6 /* WaveformCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WaveformCardView.swift"; sourceTree = "<group>"; };
+		257B3316700344A29736472B /* WaveformCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WaveformCanvasView.swift"; sourceTree = "<group>"; };
+		C23A182AD0CA4E1792DEB5B9 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AboutView.swift"; sourceTree = "<group>"; };
+		F8743F4E95814B3CAB86CC0B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		E48DF40D6B634A88A48B137D /* Preview Content */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "Preview Content"; sourceTree = "<group>"; };
+		59023C25396943D3B2A2760B /* SpO2Wireless.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpO2Wireless.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8A3F7CA3724B4CA28D80579A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9A49EAA0F9364E088EE05EA5 = {
+			isa = PBXGroup;
+			children = (
+				096427A5C0024A7C87E42D90 /* SpO2Wireless */,
+				6DB24C639C7940CA836687ED /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6DB24C639C7940CA836687ED /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				59023C25396943D3B2A2760B /* SpO2Wireless.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		096427A5C0024A7C87E42D90 /* SpO2Wireless */ = {
+			isa = PBXGroup;
+			children = (
+				B6E831056B2D49368C9F6FB1 /* Models */,
+				C8118C8A50C34207BB5BFC4D /* Networking */,
+				17A6E2D8D9684A0ABCB17304 /* Theme */,
+				9C78E7627EE34CF59B064CDC /* Views */,
+				F8743F4E95814B3CAB86CC0B /* Assets.xcassets */,
+				E48DF40D6B634A88A48B137D /* Preview Content */,
+				CB61A896E98047F587748304 /* SpO2WirelessApp.swift */,
+			);
+			path = "SpO2Wireless";
+			sourceTree = "<group>";
+		};
+		B6E831056B2D49368C9F6FB1 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8C69AC9E7CC44CEA809F40E0 /* ConnectionSettings.swift */,
+				F1D43B637FB74F21BE0770BD /* SensorFrame.swift */,
+				6E865C15229F45E88AB78A19 /* WaveformBuffer.swift */,
+			);
+			path = "Models";
+			sourceTree = "<group>";
+		};
+		C8118C8A50C34207BB5BFC4D /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				990E9E8208054E0AA48A86ED /* SensorConnection.swift */,
+			);
+			path = "Networking";
+			sourceTree = "<group>";
+		};
+		17A6E2D8D9684A0ABCB17304 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				8BBA7322FDEB45EB8F3C4A13 /* AppTheme.swift */,
+			);
+			path = "Theme";
+			sourceTree = "<group>";
+		};
+		9C78E7627EE34CF59B064CDC /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C23A182AD0CA4E1792DEB5B9 /* AboutView.swift */,
+				508ADCD8450343D3AD16CCA8 /* ConnectionSettingsView.swift */,
+				D818D5F702EB4C8B8759F8B7 /* MonitorView.swift */,
+				5C2DCCBED4C24D058C40564F /* RootView.swift */,
+				36407AAB4F334046BD323229 /* SplashView.swift */,
+				257B3316700344A29736472B /* WaveformCanvasView.swift */,
+				C992679985B14F61AA2EA5E6 /* WaveformCardView.swift */,
+			);
+			path = "Views";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		96C218FE7D294D32B933F01D /* SpO2Wireless */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CECB987D26AE48CBA6D0F9A1 /* Build configuration list for PBXNativeTarget "SpO2Wireless" */;
+			buildPhases = (
+				EB4F0DC3A4A44E9BB99A4031 /* Sources */,
+				8A3F7CA3724B4CA28D80579A /* Frameworks */,
+				F55EA47042694ACDAB42C978 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SpO2Wireless;
+			productName = SpO2Wireless;
+			productReference = 59023C25396943D3B2A2760B /* SpO2Wireless.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		01BE1D83B98E4F0FB2044AD7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					96C218FE7D294D32B933F01D = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = CA77A877FC964151932F9F79 /* Build configuration list for PBXProject "SpO2Wireless" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9A49EAA0F9364E088EE05EA5;
+			productRefGroup = 6DB24C639C7940CA836687ED /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				96C218FE7D294D32B933F01D /* SpO2Wireless */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F55EA47042694ACDAB42C978 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F03AD8AEAA7C430C85C91D2C /* Assets.xcassets in Resources */,
+				B30772A70F2749DFAC05732B /* Preview Content in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EB4F0DC3A4A44E9BB99A4031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3D8827318A3846C3A10A2952 /* SpO2WirelessApp.swift in Sources */,
+				4453C62AE1424A79973AFD5A /* AppTheme.swift in Sources */,
+				AEB88FFF7A8942B5AB6D8D61 /* ConnectionSettings.swift in Sources */,
+				D431DD1A80B441758F55C63A /* SensorFrame.swift in Sources */,
+				D0B9E103087C428D99829A8C /* WaveformBuffer.swift in Sources */,
+				E93F0ADEF5F8435EA4E8EF1F /* SensorConnection.swift in Sources */,
+				CCE863BB46984480B0C0EEE9 /* RootView.swift in Sources */,
+				5D5C0C03BA624D2D8AB67859 /* SplashView.swift in Sources */,
+				518AA755E0934DC9B44753B9 /* ConnectionSettingsView.swift in Sources */,
+				13E0A9CFC8734FE1BAD99844 /* MonitorView.swift in Sources */,
+				1B2DD8CA112749FF8775528F /* WaveformCardView.swift in Sources */,
+				85EF9AB7C9304150B2F015EE /* WaveformCanvasView.swift in Sources */,
+				C3C39D0651B646C7BA16968B /* AboutView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1A54120B80CB4E50A4D2EEE2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5258EE529FA54B9D9D5FF20E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E76FD5AD19DF449A86F41421 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"SpO2Wireless/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanielguo.spo2wireless;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6629ECBDE2CD4AE481C47807 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"SpO2Wireless/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanielguo.spo2wireless;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CA77A877FC964151932F9F79 /* Build configuration list for PBXProject "SpO2Wireless" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A54120B80CB4E50A4D2EEE2 /* Debug */,
+				5258EE529FA54B9D9D5FF20E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CECB987D26AE48CBA6D0F9A1 /* Build configuration list for PBXNativeTarget "SpO2Wireless" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E76FD5AD19DF449A86F41421 /* Debug */,
+				6629ECBDE2CD4AE481C47807 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 01BE1D83B98E4F0FB2044AD7 /* Project object */;
+}
