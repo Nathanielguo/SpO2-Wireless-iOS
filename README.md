@@ -6,10 +6,19 @@
 ![Language](https://img.shields.io/badge/language-Swift%205-FA7343?logo=swift)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-blue)
 ![Devices](https://img.shields.io/badge/devices-iPhone%20%7C%20iPad-lightgrey)
+![Networking](https://img.shields.io/badge/network-Network.framework-0A84FF?logo=apple)
+![Dependencies](https://img.shields.io/badge/dependencies-0-34C759)
+![Scope](https://img.shields.io/badge/scope-iOS%20client%20only-64748B)
 
 本仓库是 [SpO2-Wireless-Android](https://github.com/Nathanielguo/SpO2-Wireless-Android) 的 **iOS 重写版**，沿用同一套硬件协议（STM32F405VGT6 + ESP8266 SoftAP，10 字节定长帧，660nm/940nm 双波长 DC/AC 四通道），界面采用 **SwiftUI + Apple Human Interface Guidelines** 重新设计，原生适配 iPhone 与 iPad。
 
 > 本仓库只包含 iOS 客户端源码，不含 STM32 固件与硬件原理图。硬件与通信协议与 Android 版完全一致，可参考 [SpO2-Wireless-Android 的协议说明](https://github.com/Nathanielguo/SpO2-Wireless-Android#通信协议)。
+
+> [!IMPORTANT]
+> **研究用途边界：** 当前版本用于四路 PPG 波形的接收与观测，不包含 SpO₂ / 心率数值计算，也不得用于临床诊断或健康决策。
+
+> [!NOTE]
+> **跨平台配套：** 本项目由 [Nathaniel Guo](https://github.com/Nathanielguo) 维护；可与 [SpO2-Wireless-Android](https://github.com/Nathanielguo/SpO2-Wireless-Android) 并排阅读，对照 Network framework 与 Java Socket、SwiftUI Canvas 与 Android View 的原生实现取舍。
 
 ---
 
