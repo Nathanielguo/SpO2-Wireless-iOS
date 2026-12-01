@@ -1,47 +1,24 @@
-# SpO2-Wireless-iOS
+<h1 align="center">SpO₂ Wireless</h1>
 
-> 基于 STM32F405VGT6 的无线血氧双波长（660 nm / 940 nm）监测系统 —— iOS 上位机（SwiftUI）
+<p align="center"><strong>让双波长信号，在屏幕上清晰可见。</strong></p>
+<p align="center">A native iOS waveform client for STM32 + ESP8266 sensor systems.</p>
 
-![Platform](https://img.shields.io/badge/platform-iOS%2016%2B-000000?logo=apple)
-![Language](https://img.shields.io/badge/language-Swift%205-FA7343?logo=swift)
-![UI](https://img.shields.io/badge/UI-SwiftUI-blue)
-![Devices](https://img.shields.io/badge/devices-iPhone%20%7C%20iPad-lightgrey)
+<p align="center">
+  <img src="https://img.shields.io/badge/iOS-17.0%2B-202B3A?style=flat-square" alt="iOS: 17.0+">
+  <img src="https://img.shields.io/badge/UI-SwiftUI-087EA4?style=flat-square" alt="UI: SwiftUI">
+  <img src="https://img.shields.io/badge/IPA-unsigned-A66321?style=flat-square" alt="IPA: unsigned">
+  <img src="https://img.shields.io/badge/dependencies-Apple%20frameworks-52616B?style=flat-square" alt="dependencies: Apple frameworks">
+</p>
 
-本仓库是 [SpO2-Wireless-Android](https://github.com/Nathanielguo/SpO2-Wireless-Android) 的 **iOS 重写版**，沿用同一套硬件协议（STM32F405VGT6 + ESP8266 SoftAP，10 字节定长帧，660nm/940nm 双波长 DC/AC 四通道），界面采用 **SwiftUI + Apple Human Interface Guidelines** 重新设计，原生适配 iPhone 与 iPad。
+<p align="center">
+  <a href="#preview">界面与流程</a> · <a href="#features">功能</a> · <a href="#download">下载安装</a> · <a href="#development">开发</a> · <a href="#privacy">隐私</a> · <a href="https://github.com/Nathanielguo/SpO2-Wireless-iOS/issues">反馈问题</a>
+</p>
 
-> 本仓库只包含 iOS 客户端源码，不含 STM32 固件与硬件原理图。硬件与通信协议与 Android 版完全一致，可参考 [SpO2-Wireless-Android 的协议说明](https://github.com/Nathanielguo/SpO2-Wireless-Android#通信协议)。
+面向教学与硬件联调的 iPhone/iPad 客户端，通过 Wi-Fi TCP 接收 660 nm / 940 nm 双波长信号，以 SwiftUI Canvas 展示 DC / AC 四路波形。它沿用 [Android 版本](https://github.com/Nathanielguo/SpO2-Wireless-Android) 的硬件通信约定，不包含 STM32 固件或硬件原理图。
 
----
+> **当前是波形查看与协议验证工具。** 尚未实现 SpO₂、心率数值计算或报警，不用于临床诊断或健康决策。
 
-## 目录
-
-- [功能特性](#功能特性)
-- [界面预览](#界面预览)
-- [系统架构](#系统架构)
-- [项目结构](#项目结构)
-- [技术栈](#技术栈)
-- [快速开始](#快速开始)
-- [硬件联调指引](#硬件联调指引)
-- [与 Android 版的对应关系](#与-android-版的对应关系)
-- [二次开发建议](#二次开发建议)
-- [已知限制](#已知限制)
-- [许可与免责声明](#许可与免责声明)
-
----
-
-## 功能特性
-
-- **四路实时波形**：660nm / 940nm 的直流分量（DC）与交流分量（AC），使用 SwiftUI `Canvas` 原生绘制，带网格背景与扫描游标。
-- **自适应布局**：
-  - **iPhone**：`NavigationStack` 单栏导航，波形卡片纵向堆叠。
-  - **iPad**：`NavigationSplitView` 侧边栏 + 详情双栏布局，波形卡片以 2 列网格展示，充分利用大屏空间。
-- **可配置无线连接**：原生 `Form`/`LabeledContent` 输入 IP 与端口，IPv4 格式与端口范围（1-65535）校验，通过 `UserDefaults` 持久化并自动回填。
-- **健壮的 TCP 接收**：基于 `Network` framework 的 `NWConnection`，使用 `receive(minimumIncompleteLength:maximumLength:)` 精确读取 10 字节定长帧，等价于"readFully"，正确处理连接断开。
-- **连接状态可视化**：状态点 + 文字（未连接 / 连接中 / 已连接 / 连接失败），开始/停止按钮控制连接生命周期，离开页面自动断开。
-- **深色模式 / 动态字体**：全部使用系统语义颜色与字体，自动适配深色模式与无障碍字号。
-- **零第三方依赖**：纯 SwiftUI + Network framework + Foundation。
-
----
+<a id="preview"></a>
 
 ## 界面预览
 
@@ -59,25 +36,105 @@
 
 ---
 
-## 系统架构
+<a id="features"></a>
 
-```
-┌─────────────────────────┐      Wi-Fi (SoftAP)      ┌──────────────────────────┐
-│  下位机 / 数据源          │                          │  iOS 上位机 (本仓库)       │
-│                          │                          │                          │
-│  光电前端 (660/940nm)     │                          │  NWConnection (TCP)      │
-│        │                 │      TCP Socket          │   可在"无线连接"页配置     │
-│  STM32F405VGT6 (12bit ADC)│ ───────────────────────▶ │  默认 192.168.4.1:8080   │
-│        │                 │   10 字节/帧, 4×16bit     │        │                 │
-│  ESP8266 (汇承 HC, AP)    │                          │  receive(minimumIncomplete│
-│  默认网关 192.168.4.1     │                          │  Length: maximumLength:) │
-│                          │                          │        │                 │
-│                          │                          │  WaveformBuffer ×4        │
-│                          │                          │  (@MainActor, Canvas绘制) │
-└─────────────────────────┘                          └──────────────────────────┘
+## 主要功能
+
+| 能力 | 说明 |
+| --- | --- |
+| 四通道波形 | 660 nm / 940 nm 的 DC 与 AC，带网格和扫描游标 |
+| TCP 接收 | 使用 `NWConnection` 接收并解析 10 字节定长帧 |
+| 连接配置 | IPv4 与端口校验，使用 UserDefaults 保留设置 |
+| 状态反馈 | 显示连接中、已连接、断开与失败，手动开始或停止 |
+| iPhone / iPad | 紧凑导航与宽屏双栏，支持系统深色模式与动态字体 |
+| 系统框架 | SwiftUI、Network、Foundation，无第三方运行时依赖 |
+
+<a id="download"></a>
+
+## 下载与安装
+
+**[下载 IPA](https://github.com/Nathanielguo/SpO2-Wireless-iOS/releases/download/ipa-20261201-v1.0-build1/SpO2Wireless-1.0-build1-unsigned.ipa)** · [版本说明与校验文件](https://github.com/Nathanielguo/SpO2-Wireless-iOS/releases/tag/ipa-20261201-v1.0-build1) · [全部版本](https://github.com/Nathanielguo/SpO2-Wireless-iOS/releases)
+
+| 版本 | 最低系统 | 分发方式 |
+| --- | --- | --- |
+| 1.0 · Build 1 | iOS / iPadOS 17.0+ | 未签名预发布包 |
+
+1. 从同一 Release 下载 IPA 与 `SHA256SUMS.txt`，在下载目录执行 `shasum -a 256 -c SHA256SUMS.txt` 核对文件。
+2. 使用自己的有效证书和描述文件重新签名，再按签名工具的流程安装。
+3. 保留项目要求的能力；含小组件时，需要同时签名主 App 与扩展。
+
+IPA 无法直接安装。签名能力和有效期取决于自己的 Apple 开发团队；覆盖安装还需要与原应用兼容的签名身份，操作前请保留重要数据。
+
+2026-12-01 的安装包已通过 iPhoneOS Release 构建、包结构与下载 SHA-256 校验；本次未进行真机安装或完整硬件验收。
+
+**系统要求说明：** 工程原配置为 iOS 16，但当前源码使用 iOS 17 的 `ContentUnavailableView`。已发布 IPA 通过 `IPHONEOS_DEPLOYMENT_TARGET=17.0` 构建，实际要求 iOS 17+；下方开发命令采用相同设置。
+
+## 数据链路与协议
+
+```mermaid
+flowchart LR
+    A[双波长光电前端] --> B[STM32 采样]
+    B --> C[ESP8266 SoftAP]
+    C -->|Wi-Fi TCP| D[NWConnection]
+    D --> E[SensorFrame]
+    E --> F[四路 Canvas 波形]
 ```
 
----
+默认地址为 `192.168.4.1:8080`，可在 App 中修改。每帧 10 字节，通道值按大端 `UInt16` 读取：
+
+| 字节 | 内容 |
+| --- | --- |
+| 0–1 | 帧头 / 保留位 |
+| 2–3 | 660 nm DC |
+| 4–5 | 940 nm DC |
+| 6–7 | 660 nm AC |
+| 8–9 | 940 nm AC |
+
+数据定义见 [SensorFrame.swift](SpO2Wireless/Models/SensorFrame.swift)。ADC 预期为 12 位；当前解析器检查帧长度，没有完整帧头、校验和或数值范围验证。
+
+<a id="development"></a>
+
+## 开发与运行
+
+2026-12-01 安装包使用 Xcode 26.3 构建。请准备可运行 iOS 17+ 的模拟器或实体设备；连接 ESP8266 热点应在真机验收。
+
+```sh
+git clone https://github.com/Nathanielguo/SpO2-Wireless-iOS.git
+cd SpO2-Wireless-iOS
+open SpO2Wireless.xcodeproj
+```
+
+在 Xcode 中为 App target 将部署目标设为 iOS 17+，配置自己的 Team 后运行。命令行可用同样的构建覆盖参数：
+
+```sh
+xcodebuild build \
+  -project SpO2Wireless.xcodeproj \
+  -target SpO2Wireless \
+  -configuration Release \
+  -sdk iphoneos \
+  IPHONEOS_DEPLOYMENT_TARGET=17.0 \
+  CODE_SIGNING_ALLOWED=NO
+```
+
+### 硬件联调
+
+1. 给下位机上电，确认 ESP8266 的 SoftAP 与 TCP 服务可用。
+2. iPhone/iPad 连接设备热点，在 App 中核对 IP 与端口。
+3. 进入实时监测并开始连接，按系统要求允许本地网络访问。
+4. 检查连接状态与四路波形；无数据时核对硬件是否持续发送正确的 10 字节帧。
+
+当前工程未配置 `NSLocalNetworkUsageDescription`。真机联调前应补充准确的本地网络用途说明；连接失败时检查系统本地网络权限。现有安装包尚未完成真机 Wi-Fi 连接验收，不能保证权限弹窗或通信成功。
+
+<a id="privacy"></a>
+
+## 数据与边界
+
+App 连接用户配置的 TCP 设备，连接参数保存在本机；没有项目自建云端服务。当前不提供波形历史存储、导出、自动重连、协议版本协商或报警。TCP 链路没有额外应用层加密与设备认证，请仅在可信的测试网络中使用。
+
+2026-12-01 已完成未签名 Release 设备构建、包结构和下载校验。本次没有连接真实传感器，也没有验证 SpO₂ 或心率算法。
+
+<details>
+<summary><strong>项目结构与 Android 模块对照</strong></summary>
 
 ## 项目结构
 
@@ -108,56 +165,6 @@ SpO2-Wireless-iOS/
 
 ---
 
-## 技术栈
-
-| 项目 | 说明 |
-| --- | --- |
-| 语言 | Swift 5 |
-| UI 框架 | SwiftUI（`NavigationSplitView`、`Canvas`、`Form`） |
-| 网络 | `Network` framework（`NWConnection`，TCP） |
-| 持久化 | `UserDefaults` |
-| 部署目标 | iOS 16.0+ |
-| 设备支持 | iPhone、iPad（`TARGETED_DEVICE_FAMILY = 1,2`），通用 App |
-| 第三方依赖 | 无 |
-
----
-
-## 快速开始
-
-### 环境要求
-
-- macOS + Xcode 15 或更高版本
-- iOS 16.0+ 真机或模拟器（建议真机，便于连接 Wi-Fi 热点）
-
-### 运行步骤
-
-```bash
-git clone https://github.com/Nathanielguo/SpO2-Wireless-iOS.git
-cd SpO2-Wireless-iOS
-open SpO2Wireless.xcodeproj
-```
-
-在 Xcode 中选择目标设备（iPhone 或 iPad 真机/模拟器），⌘R 运行。
-
-> 项目使用 `GENERATE_INFOPLIST_FILE = YES`（Xcode 自动生成 Info.plist），无需手动配置权限项；本地网络访问权限会在首次连接时由系统弹窗请求（iOS 14+ 的 Local Network 权限）。
-
----
-
-## 硬件联调指引
-
-1. 给下位机上电，确认 ESP8266 进入 SoftAP（热点）模式。
-2. iPhone/iPad **连接 ESP8266 的 Wi-Fi 热点**（网段 `192.168.4.x`，网关 `192.168.4.1`）。
-3. 打开 App，进入"无线连接"，确认/修改 IP 与端口（默认 `192.168.4.1` / `8080`）后点击"确认"。
-4. 进入"实时监测"，点击"开始"；首次连接会弹出 **本地网络访问权限** 请求，需允许。
-5. 状态指示变为"已连接"后，四路波形开始实时滚动。
-
-**排查建议**
-
-- 状态显示"连接失败"：检查是否已连接到 ESP8266 热点、IP/端口是否正确、是否已授权本地网络权限（设置 → 隐私与安全性 → 本地网络）。
-- 波形长时间无变化：检查下位机是否按 10 字节定长帧持续发送数据。
-
----
-
 ## 与 Android 版的对应关系
 
 | 功能 / 模块 | Android (Java) | iOS (Swift) |
@@ -174,29 +181,19 @@ open SpO2Wireless.xcodeproj
 
 ---
 
-## 二次开发建议
+</details>
 
-- **算法落地**：基于四路 DC/AC 计算 R 值与 SpO₂、心率（PR），并在 UI 上展示数值与异常报警。
-- **历史数据**：增加波形/数值的本地存储（如 SwiftData）与导出（CSV/PDF）。
-- **断线重连**：`SensorConnection` 增加自动重连与心跳保活。
-- **Apple Watch 配套**：基于现有 `WaveformBuffer`/`SensorConnection` 架构，扩展 watchOS 伴侣 App 实时显示关键数值。
-- **App Icon / 启动图**：当前 `AppIcon.appiconset` 为占位配置，建议补充实际图标资源。
+## 后续方向
 
----
+- 在带参考数据的条件下实现并验证 SpO₂ / 心率算法。
+- 补充帧头、范围和损坏数据处理，再完善断线恢复。
+- 增加本地历史、导出与自动化协议测试。
+- 补齐 AppIcon 和真机本地网络权限配置。
 
-## 已知限制
+这些是后续开发方向，当前版本尚不包含。
 
-- 当前仅实现波形显示，**未包含 SpO₂ / 心率的数值计算与报警逻辑**（与 Android 版一致）。
-- 数据帧格式（10 字节定长）为硬编码，缺少协议版本协商机制。
-- `AppIcon.appiconset` 未包含实际图标图片，需要在 Xcode 中补充。
-- 项目未配置签名团队（`CODE_SIGN_STYLE = Automatic`），首次运行需在 Xcode 中选择开发者账号。
+## 反馈与许可
 
----
+请在 [Issues](https://github.com/Nathanielguo/SpO2-Wireless-iOS/issues) 附上设备系统、IP/端口、连接状态与可公开的示例数据帧。硬件背景见 [Android 项目](https://github.com/Nathanielguo/SpO2-Wireless-Android)。
 
-## 许可与免责声明
-
-本项目为本科毕业设计配套教学/研究用途源码，仅供学习与算法验证参考。
-
-> ⚠️ 本软件**不是医疗器械**，输出结果不得用于任何临床诊断或健康决策。如需用于医疗场景，必须满足相应法规与认证要求。
-
-仓库未附带显式许可证；如需复用或二次发布，请先联系作者确认授权。
+项目用于教学和研究，尚未附带显式开源许可证；复用或再分发前请联系作者确认授权。
