@@ -73,11 +73,9 @@ IPA 无法直接安装。签名能力和有效期取决于自己的 Apple 开发
 
 ```mermaid
 flowchart LR
-    A[双波长光电前端] --> B[STM32 采样]
-    B --> C[ESP8266 SoftAP]
-    C -->|Wi-Fi TCP| D[NWConnection]
-    D --> E[SensorFrame]
-    E --> F[四路 Canvas 波形]
+    A[STM32 采样] --> B[ESP8266 无线传输]
+    B -->|TCP| C[帧解析与缓冲]
+    C --> D[四路波形]
 ```
 
 默认地址为 `192.168.4.1:8080`，可在 App 中修改。每帧 10 字节，通道值按大端 `UInt16` 读取：
